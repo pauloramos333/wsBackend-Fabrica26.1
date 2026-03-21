@@ -58,5 +58,22 @@ Depois de clonar o repositório, siga estes passos:
 ### 5 .Iniciar o servidor
 ### 6 .Abrir o navegador
 ### 7. Acessar o painel admnistrativo
+
+## Funcionalidades extras
+
+Além das páginas do sistema, o projeto também possui uma API com autenticação por token.
+
+### Endpoints da API
+
+- `/api/token/`
+- `/api/categorias/`
+- `/api/jogos/`
+- `/api/avaliacoes/`
+
+### Autenticação
+
+Para gerar o token, é necessário enviar `username` e `password` para a rota `/api/token/`.  
+Depois disso, o token pode ser usado nas rotas protegidas da API.
+
 ```bash
 cd WSBackend-Fabrica26.1/projetofinal
