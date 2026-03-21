@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Avaliações</title>
+</head>
+<body>
+    <h1>Lista de Avaliações</h1>
+    <a href="/avaliacoes/nova/">Nova avaliação</a>
+    <ul>
+   {% for avaliacao in avaliacoes %}
+            <li>
+                Jogo: {{ avaliacao.jogo.nome }} |
+                Nota: {{ avaliacao.nota }} |
+                Comentário: {{ avaliacao.comentario }}
+            </li>
+        {% empty %}
+            <li>Nenhuma avaliação cadastrada.</li>
+        {% endfor %}
+    </ul>
+    <a href="/">Voltar para a home</a>
+</body>
+</html>

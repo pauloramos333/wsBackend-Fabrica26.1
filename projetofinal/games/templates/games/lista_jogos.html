@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jogos</title>
+</head>
+<body>
+    <h1>Lista de Jogos</h1>
+    <a href="/jogos/novo/">Novo Jogo</a>
+    <ul>
+    {% for jogo in jogos %}
+            <li>
+                <strong>{{ jogo.nome }}</strong> -
+                {{ jogo.plataforma }} -
+                {{ jogo.get_status_display }} -
+                Categoria: {{ jogo.categoria.nome }}
+            </li>
+        {% empty %}
+            <li>Nenhum jogo cadastrado.</li>
+        {% endfor %}
+    </ul>
+    <a href="/">Voltar para a home</a>
+</body>
+</html>
