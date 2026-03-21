@@ -1,5 +1,7 @@
 from django.urls import path
 from . import views
+from . import api_views
+from rest_framework.authtoken.views import obtain_auth_token
 
 urlpatterns = [
     path('', views.home, name='home'),
@@ -21,5 +23,17 @@ urlpatterns = [
     path('avaliacoes/<int:id>/excluir/', views.excluir_avaliacao, name='excluir_avaliacao'),
 
     path('explorar-jogos', views.explorar_jogos, name='explorar_jogos'),
+
+
+
+    path('api/token/', obtain_auth_token, name='api_token'),
+    path('api/categorias/', api_views.CategoriaListCreateAPIView.as_view(), name='api_categorias'),
+    path('api/categorias/<int:pk>/', api_views.CategoriaRetrieveUpdateDestroyAPIView.as_view(), name='api_categoria_detail'),
+
+    path('api/jogos/', api_views.JogoListCreateAPIView.as_view(), name='api_jogos'),
+    path('api/jogos/<int:pk>/', api_views.JogoRetrieveUpdateDestroyAPIView.as_view(), name='api_jogo_detail'),
+
+    path('api/avaliacoes/', api_views.AvaliacaoListCreateAPIView.as_view(), name='api_avaliacoes'),
+    path('api/avaliacoes/<int:pk>/', api_views.AvaliacaoRetrieveUpdateDestroyAPIView.as_view(), name='api_avaliacao_detail'),
 
 ]
