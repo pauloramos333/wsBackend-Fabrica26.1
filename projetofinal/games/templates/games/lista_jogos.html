@@ -1,27 +1,31 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jogos</title>
-</head>
-<body>
-    <h1>Lista de Jogos</h1>
-    <a href="/jogos/novo/">Novo Jogo</a>
-    <ul>
+{% extends 'games/base.html' %}
+
+{% block title %}Jogos | GameShelf{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>Lista de Jogos</h2>
+    <div class="acoes">
+        <a class="btn" href="{% url 'criar_jogo' %}">Novo jogo</a>
+    </div>
+</div>
+
+<ul class="lista">
     {% for jogo in jogos %}
-            <li>
-                <strong>{{ jogo.nome }}</strong> -
-                {{ jogo.plataforma }} -
-                {{ jogo.get_status_display }} -
-                Categoria: {{ jogo.categoria.nome }}
-                <a href="{% url 'editar_jogo' jogo.id %}">Editar</a>
-                <a href="{% url 'excluir_jogo' jogo.id %}">Excluir</a>
-            </li>
-        {% empty %}
-            <li>Nenhum jogo cadastrado.</li>
-        {% endfor %}
-    </ul>
-    <a href="/">Voltar para a home</a>
-</body>
-</html>
+        <li>
+            <strong>{{ jogo.nome }}</strong><br>
+            {{ jogo.plataforma }} | {{ jogo.get_status_display }} | Categoria: {{ jogo.categoria.nome }}
+            <p>{{ jogo.descricao }}</p>
+            {% if jogo.imagem_url %}
+                <img class="thumb" src="{{ jogo.imagem_url }}" alt="{{ jogo.nome }}">
+            {% endif %}
+            <div class="acoes">
+                <a class="btn" href="{% url 'editar_jogo' jogo.id %}">Editar</a>
+                <a class="btn btn-perigo" href="{% url 'excluir_jogo' jogo.id %}">Excluir</a>
+            </div>
+        </li>
+    {% empty %}
+        <li>Nenhum jogo cadastrado.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

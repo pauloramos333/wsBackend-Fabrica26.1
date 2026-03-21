@@ -20,4 +20,6 @@ urlpatterns = [
     path('avaliacoes/<int:id>/editar/', views.editar_avaliacao, name='editar_avaliacao'),
     path('avaliacoes/<int:id>/excluir/', views.excluir_avaliacao, name='excluir_avaliacao'),
 
+    path('explorar-jogos', views.explorar_jogos, name='explorar_jogos'),
+
 ]

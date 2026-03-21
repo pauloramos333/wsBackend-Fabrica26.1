@@ -1,0 +1,30 @@
+{% extends 'games/base.html' %}
+
+{% block title %}Explorar Jogos | GameShelf{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>Jogos da API Externa</h2>
+    <p>Abaixo estão alguns jogos carregados da API externa.</p>
+</div>
+
+{% if jogos_externos %}
+    <div class="grid-jogos">
+        {% for jogo in jogos_externos %}
+            <div class="jogo-api">
+                <h3>{{ jogo.title }}</h3>
+                <p><strong>Gênero:</strong> {{ jogo.genre }}</p>
+                <p><strong>Plataforma:</strong> {{ jogo.platform }}</p>
+                <p><strong>Publisher:</strong> {{ jogo.publisher }}</p>
+                <img src="{{ jogo.thumbnail }}" alt="{{ jogo.title }}">
+                <p>{{ jogo.short_description }}</p>
+                <a class="btn" href="{{ jogo.game_url }}" target="_blank">Ver jogo</a>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="card">
+        <p>Não foi possível carregar os jogos da API.</p>
+    </div>
+{% endif %}
+{% endblock %}

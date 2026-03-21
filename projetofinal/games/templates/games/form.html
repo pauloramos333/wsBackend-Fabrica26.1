@@ -1,18 +1,17 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <title>{{ titulo }}</title>
-</head>
-<body>
-    <h1>{{ titulo }}</h1>
+{% extends 'games/base.html' %}
 
+{% block title %}{{ titulo }} | GameShelf{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>{{ titulo }}</h2>
     <form method="post">
         {% csrf_token %}
         {{ form.as_p }}
-        <button type="submit">Salvar</button>
+        <div class="acoes">
+            <button type="submit">Salvar</button>
+            <a class="btn btn-secundario" href="{% url 'home' %}">Voltar</a>
+        </div>
     </form>
-
-    <a href="/">Voltar para a home</a>
-</body>
-</html>
+</div>
+{% endblock %}

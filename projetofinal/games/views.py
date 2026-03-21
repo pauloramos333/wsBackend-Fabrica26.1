@@ -1,7 +1,7 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from .models import Categoria, Jogo, Avaliacao
 from .forms import CategoriaForm, JogoForm, AvaliacaoForm
-
+from .services.external_api import buscar_jogos_externos
 
 def home(request):
     return render(request, 'games/home.html')
@@ -95,5 +95,9 @@ def excluir_avaliacao(request, id):
         avaliacao.delete()
         return redirect('lista_avaliacoes')
     return render(request, 'games/confirmar_exclusao.html', {'objeto': avaliacao, 'tipo': 'Avaliação'})
+
+def explorar_jogos(request):
+    jogos_externos = buscar_jogos_externos()
+    return render(request, 'games/explorar_jogos.html', {'jogos_externos' : jogos_externos})
 
 # Create your views here.

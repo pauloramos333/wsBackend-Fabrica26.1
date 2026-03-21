@@ -1,19 +1,18 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Excluir {{ tipo }} </title>
-</head>
-<body>
-    <h1>Excluir {{ tipo }}</h1>
-    <p>Tem certeza que deseja excluir: <strong>{{ objeto }}</strong></p>
+{% extends 'games/base.html' %}
+
+{% block title %}Excluir {{ tipo }} | GameShelf{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>Excluir {{ tipo }}</h2>
+    <p>Tem certeza que deseja excluir <strong>{{ objeto }}</strong>?</p>
 
     <form method="post">
-     {% csrf_token %}
-     <button type="submit">Sim, excluir</button>
+        {% csrf_token %}
+        <div class="acoes">
+            <button type="submit" class="btn-perigo">Sim, excluir</button>
+            <a class="btn btn-secundario" href="{% url 'home' %}">Cancelar</a>
+        </div>
     </form>
-    <a href="/">Cancelar</a>
-</body>
-</html>
-
+</div>
+{% endblock %}

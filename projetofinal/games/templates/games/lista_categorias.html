@@ -1,26 +1,27 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <title>Categorias</title>
-</head>
-<body>
-    <h1>Lista de Categorias</h1>
+{% extends 'games/base.html' %}
 
-    <a href="{% url 'criar_categoria' %}">Nova categoria</a>
+{% block title %}Categorias | GameShelf{% endblock %}
 
-    <ul>
-        {% for categoria in categorias %}
-            <li>
-                {{ categoria.nome }} - {{ categoria.descricao }}
-                <a href="{% url 'editar_categoria' categoria.id %}">Editar</a>
-                <a href="{% url 'excluir_categoria' categoria.id %}">Excluir</a>
-            </li>
-        {% empty %}
-            <li>Nenhuma categoria cadastrada.</li>
-        {% endfor %}
-    </ul>
+{% block content %}
+<div class="card">
+    <h2>Lista de Categorias</h2>
+    <div class="acoes">
+        <a class="btn" href="{% url 'criar_categoria' %}">Nova categoria</a>
+    </div>
+</div>
 
-    <a href="{% url 'home' %}">Voltar para a home</a>
-</body>
-</html>
+<ul class="lista">
+    {% for categoria in categorias %}
+        <li>
+            <strong>{{ categoria.nome }}</strong><br>
+            {{ categoria.descricao }}
+            <div class="acoes">
+                <a class="btn" href="{% url 'editar_categoria' categoria.id %}">Editar</a>
+                <a class="btn btn-perigo" href="{% url 'excluir_categoria' categoria.id %}">Excluir</a>
+            </div>
+        </li>
+    {% empty %}
+        <li>Nenhuma categoria cadastrada.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

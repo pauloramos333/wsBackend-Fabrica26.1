@@ -1,26 +1,28 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Avaliações</title>
-</head>
-<body>
-    <h1>Lista de Avaliações</h1>
-    <a href="/avaliacoes/nova/">Nova avaliação</a>
-    <ul>
-   {% for avaliacao in avaliacoes %}
-            <li>
-                Jogo: {{ avaliacao.jogo.nome }} |
-                Nota: {{ avaliacao.nota }} |
-                Comentário: {{ avaliacao.comentario }}
-                <a href="{% url 'editar_avaliacao' avaliacao.id %}">Editar</a>
-                <a href="{% url 'excluir_avaliacao' avaliacao.id %}">Excluir</a>
-            </li>
-        {% empty %}
-            <li>Nenhuma avaliação cadastrada.</li>
-        {% endfor %}
-    </ul>
-    <a href="/">Voltar para a home</a>
-</body>
-</html>
+{% extends 'games/base.html' %}
+
+{% block title %}Avaliações | GameShelf{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>Lista de Avaliações</h2>
+    <div class="acoes">
+        <a class="btn" href="{% url 'criar_avaliacao' %}">Nova avaliação</a>
+    </div>
+</div>
+
+<ul class="lista">
+    {% for avaliacao in avaliacoes %}
+        <li>
+            <strong>{{ avaliacao.jogo.nome }}</strong><br>
+            Nota: {{ avaliacao.nota }}
+            <p>{{ avaliacao.comentario }}</p>
+            <div class="acoes">
+                <a class="btn" href="{% url 'editar_avaliacao' avaliacao.id %}">Editar</a>
+                <a class="btn btn-perigo" href="{% url 'excluir_avaliacao' avaliacao.id %}">Excluir</a>
+            </div>
+        </li>
+    {% empty %}
+        <li>Nenhuma avaliação cadastrada.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

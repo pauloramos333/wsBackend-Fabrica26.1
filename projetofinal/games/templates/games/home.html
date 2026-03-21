@@ -1,22 +1,23 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GameShelf</title>
-</head>
-<body>
-    <h1>GameShelf</h1>
-    <p>Sistema de catálogo e avaliações de jogos</p>
+{% extends 'games/base.html' %}
 
-    <ul> 
-    <li><a href="/categorias/">Ver Categorias</a></li> 
-    <li><a href="/categorias/nova/">Nova categoria</a></li> 
-    <li><a href="/jogos/">Ver jogos</a></li> 
-    <li><a href="/jogos/novo/">Novo jogo</a></li> 
-    <li><a href="/avaliacoes/">Ver avaliações</a></li> 
-    <li><a href="/avaliacoes/nova/">Nova avaliação</a></li>
-    <li><a href="/admin/">Admin</a></li> 
-    </ul>
-</body>
-</html>
+{% block title %}Início | GameShelf{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>Bem-vindo ao GameShelf</h2>
+    <p>Esse sistema foi criado para gerenciar categorias, jogos e avaliações, além de consumir uma API externa de jogos.</p>
+</div>
+
+<div class="card">
+    <h2>Acesso rápido</h2>
+    <div class="acoes">
+        <a class="btn" href="{% url 'lista_categorias' %}">Ver categorias</a>
+        <a class="btn" href="{% url 'criar_categoria' %}">Nova categoria</a>
+        <a class="btn" href="{% url 'lista_jogos' %}">Ver jogos</a>
+        <a class="btn" href="{% url 'criar_jogo' %}">Novo jogo</a>
+        <a class="btn" href="{% url 'lista_avaliacoes' %}">Ver avaliações</a>
+        <a class="btn" href="{% url 'criar_avaliacao' %}">Nova avaliação</a>
+        <a class="btn" href="{% url 'explorar_jogos' %}">Explorar jogos da API</a>
+    </div>
+</div>
+{% endblock %}
