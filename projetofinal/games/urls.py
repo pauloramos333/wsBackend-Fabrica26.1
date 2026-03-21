@@ -6,7 +6,7 @@ urlpatterns = [
 
     path('categorias/', views.lista_categorias, name='lista_categorias'),
     path('categorias/nova/', views.criar_categoria, name='criar_categoria'),
-    path('categorias/<int:id>/ediar/', views.editar_categoria, name='ediar_categoria'),
+    path('categorias/<int:id>/editar/', views.editar_categoria, name='editar_categoria'),
     path('categorias/<int:id>/excluir/', views.excluir_categoria, name='excluir_categoria'),
 
     path('jogos/', views.lista_jogos, name='lista_jogos'),
@@ -17,7 +17,7 @@ urlpatterns = [
 
     path('avaliacoes/', views.lista_avaliacoes, name='lista_avaliacoes'),
     path('avaliacoes/nova/', views.criar_avaliacao, name='criar_avaliacao'),
-    path('avaliacoes/<int:id>/editar/', views.editar_avaliaco, name='editar_avaliacao'),
+    path('avaliacoes/<int:id>/editar/', views.editar_avaliacao, name='editar_avaliacao'),
     path('avaliacoes/<int:id>/excluir/', views.excluir_avaliacao, name='excluir_avaliacao'),
 
 ]

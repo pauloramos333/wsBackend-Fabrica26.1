@@ -1,22 +1,26 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-br">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Categorias</title>
 </head>
 <body>
     <h1>Lista de Categorias</h1>
 
-    <a href="/categiras/nova/">Nova categoria</a>
+    <a href="{% url 'criar_categoria' %}">Nova categoria</a>
+
     <ul>
-          {% for categoria in categorias %}
-            <li>{{ categoria.nome }} - {{ categoria.descricao }}</li>
+        {% for categoria in categorias %}
+            <li>
+                {{ categoria.nome }} - {{ categoria.descricao }}
+                <a href="{% url 'editar_categoria' categoria.id %}">Editar</a>
+                <a href="{% url 'excluir_categoria' categoria.id %}">Excluir</a>
+            </li>
         {% empty %}
             <li>Nenhuma categoria cadastrada.</li>
         {% endfor %}
-
     </ul>
-    <a href="/">Voltar para a home</a>
+
+    <a href="{% url 'home' %}">Voltar para a home</a>
 </body>
 </html>

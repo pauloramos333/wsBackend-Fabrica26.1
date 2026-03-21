@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -15,6 +15,8 @@
                 {{ jogo.plataforma }} -
                 {{ jogo.get_status_display }} -
                 Categoria: {{ jogo.categoria.nome }}
+                <a href="{% url 'editar_jogo' jogo.id %}">Editar</a>
+                <a href="{% url 'excluir_jogo' jogo.id %}">Excluir</a>
             </li>
         {% empty %}
             <li>Nenhum jogo cadastrado.</li>
